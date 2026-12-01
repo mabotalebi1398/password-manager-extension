@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه آزمایشی ورود و ثبت‌نام | تست VaultLock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0b0f17 70%);
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background glows */
+    .glow-sphere-1 {
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      top: 10%;
+      left: 15%;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    .glow-sphere-2 {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+      bottom: 10%;
+      right: 15%;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    /* Glass card container */
+    .glass-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+    }
+
+    .logo-badge svg {
+      width: 26px;
+      height: 26px;
+      stroke: #818cf8;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(99, 102, 241, 0.25);
+      color: #e0e7ff;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #f8fafc;
+      outline: none;
+      transition: all 0.2s ease;
+      direction: ltr;
+      text-align: left;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: rgba(99, 102, 241, 0.7);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      background: rgba(2, 6, 23, 0.85);
+    }
+
+    input::placeholder {
+      color: #475569;
+      font-size: 12px;
+    }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 12px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      accent-color: #6366f1;
+      width: 14px;
+      height: 14px;
+    }
+
+    .forgot-link {
+      color: #818cf8;
+      text-decoration: none;
+      font-size: 11px;
+      transition: color 0.15s;
+    }
+
+    .forgot-link:hover {
+      color: #a5b4fc;
+      text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Toast Notification */
+    .toast {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      font-size: 12px;
+      color: #6ee7b7;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-sphere-1"></div>
+  <div class="glow-sphere-2"></div>
+
+  <div class="glass-card">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <h1>پورتال آزمایشی</h1>
+      <p class="subtitle">صفحه تست برای بررسی پر کردن خودکار (Autofill) و ذخیره رمز با افزونه VaultLock</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">ورود به حساب</button>
+      <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">ثبت‌نام جدید</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" onsubmit="handleFormSubmit(event, 'ورود با موفقیت شبیه‌سازی شد.')">
+      <div class="form-group">
+        <label for="login-username">نام‌کاربری یا آدرس ایمیل</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="login-username"
+            name="username"
+            autocomplete="username"
+            placeholder="user@example.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">رمز عبور</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="remember-me">
+          <input type="checkbox" name="remember" />
+          <span>مرا به خاطر بسپار</span>
+        </label>
+        <a href="#" class="forgot-link" onclick="event.preventDefault();">رمز عبور را فراموش کرده‌اید؟</a>
+      </div>
+
+      <button type="submit" class="submit-btn">ورود به حساب کاربری</button>
+    </form>
+
+    <!-- Sign-up Form -->
+    <form id="signup-form" class="hidden" onsubmit="handleFormSubmit(event, 'ثبت‌نام با موفقیت شبیه‌سازی شد.')">
+      <div class="form-group">
+        <label for="signup-name">نام و نام خانوادگی</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="signup-name"
+            name="name"
+            placeholder="علی احمدی"
+            style="direction: rtl; text-align: right;"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-email">آدرس ایمیل</label>
+        <div class="input-wrapper">
+          <input
+            type="email"
+            id="signup-email"
+            name="username"
+            autocomplete="username"
+            placeholder="name@company.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-password">رمز عبور انتخابی</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="signup-password"
+            name="password"
+            autocomplete="new-password"
+            placeholder="حداقل ۸ کاراکتر قوی..."
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-confirm-password">تکرار رمز عبور</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="signup-confirm-password"
+            name="confirm-password"
+            autocomplete="new-password"
+            placeholder="تکرار رمز عبور..."
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" style="margin-top: 8px;">ثبت‌نام و ایجاد حساب کاربری</button>
+    </form>
+
+    <!-- Feedback Toast -->
+    <div id="toast" class="toast">
+      فرم با موفقیت ارسال شد! اکنون افزونه کادر پیشنهاد ذخیره رمز را نمایش می‌دهد.
+    </div>
+  </div>
+
+  <script>
+    function switchTab(type) {
+      const loginTab = document.getElementById('tab-login');
+      const signupTab = document.getElementById('tab-signup');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const toast = document.getElementById('toast');
+
+      toast.style.display = 'none';
+
+      if (type === 'login') {
+        loginTab.classList.add('active');
+        signupTab.classList.remove('active');
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        signupTab.classList.add('active');
+        loginTab.classList.remove('active');
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+
+    function handleFormSubmit(e, message) {
+      // جلوگیری از رفرش ناگهانی صفحه تا پرامپت افزونه در صفحه باقی بماند
+      e.preventDefault();
+
+      const toast = document.getElementById('toast');
+      toast.textContent = message + ' (در حال بررسی درخواست ذخیره افزونه...)';
+      toast.style.display = 'block';
+
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

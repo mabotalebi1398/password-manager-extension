@@ -1,0 +1,196 @@
+/* استایل‌های اختصاصی تزریق شده در صفحات وب برای افزونه VaultLock */
+.vaultlock-field-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.vaultlock-field-icon:hover {
+  background: rgba(99, 102, 241, 0.9);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.vaultlock-field-icon svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+/* پاپ‌اور انتخاب اکانت در صفحه وب */
+.vaultlock-dropdown {
+  position: absolute;
+  min-width: 240px;
+  max-width: 320px;
+  background: rgba(11, 15, 23, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  padding: 8px;
+  z-index: 1000000;
+  font-family: system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: #f1f5f9;
+  animation: vaultlockFadeIn 0.15s ease-out;
+}
+
+@keyframes vaultlockFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vaultlock-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 12px;
+}
+
+.vaultlock-dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.25);
+}
+
+/* پرامپت ذخیره ثبت‌نام / رمز عبور جدید در گوشه بالای صفحه */
+.vaultlock-save-prompt {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 340px;
+  background: rgba(11, 15, 23, 0.94);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75), 0 0 25px -5px rgba(99, 102, 241, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 16px 18px;
+  z-index: 2147483647;
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: #f1f5f9;
+  animation: vaultlockSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes vaultlockSlideDown {
+  from { opacity: 0; transform: translateY(-25px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vaultlock-save-prompt * {
+  box-sizing: border-box;
+}
+
+.vaultlock-save-badge-reg {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-weight: 600;
+}
+
+.vaultlock-save-badge-login {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.vaultlock-cred-box {
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vaultlock-cred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.vaultlock-cred-label {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.vaultlock-cred-value {
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 11px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.vaultlock-btn-save {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+  font-family: inherit;
+}
+
+.vaultlock-btn-save:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  transform: translateY(-1px);
+}
+
+.vaultlock-btn-cancel {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.vaultlock-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
